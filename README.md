@@ -2,7 +2,20 @@
 
 A complete, enterprise-grade Point-of-Sale and restaurant management system built for a **100% Pure Vegetarian** restaurant. Goes beyond basic billing into a full ERP with real-time order tracking, kitchen display, inventory, staff management, delivery integration, and more.
 
-![Status](https://img.shields.io/badge/status-active-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+![Status](https://img.shields.io/badge/status-live-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+
+---
+
+## 🌐 Live Demo
+
+- **Live POS App (Vercel):** https://restaurant-pos-system-murex-zeta.vercel.app
+- **Kitchen Display System (KDS):** https://restaurant-pos-system-murex-zeta.vercel.app/kitchen
+- **Waiter / Captain App:** https://restaurant-pos-system-murex-zeta.vercel.app/waiter
+- **Customer QR Menu (Table 1):** https://restaurant-pos-system-murex-zeta.vercel.app/menu/1
+- **Backend API & Healthcheck (Render):** https://restaurant-pos-system-a1mr.onrender.com/health
+- **Live Swagger API Docs:** https://restaurant-pos-system-a1mr.onrender.com/api/docs
+
+> **Note:** The backend is hosted on Render's free tier, so the first request after inactivity may take 30–50 seconds to wake up.
 
 ---
 
@@ -113,9 +126,8 @@ docker-compose up --build
 ## 📖 API Documentation
 
 Once the backend is running, interactive API docs are available at:
-```
-http://localhost:5000/api/docs
-```
+- **Local:** `http://localhost:5000/api/docs`
+- **Live:** https://restaurant-pos-system-a1mr.onrender.com/api/docs
 
 ---
 
