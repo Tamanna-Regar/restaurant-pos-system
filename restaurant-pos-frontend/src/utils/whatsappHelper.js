@@ -74,7 +74,8 @@ export function formatWhatsAppReceipt(order, settings = {}) {
   msg += `Payment Mode: *${order.paymentMode || 'Cash'}* ${order.paymentStatus === 'paid' ? '✅' : ''}\n`;
   msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
   msg += `🙏 *Thank you for dining with us! Visit again.*\n`;
-  msg += `⭐ Share your feedback: http://localhost:3000/feedback\n`;
+  const appOrigin = typeof window !== 'undefined' && window.location?.origin ? window.location.origin : 'http://localhost:3000';
+  msg += `⭐ Share your feedback: ${appOrigin}/feedback\n`;
 
   return msg;
 }

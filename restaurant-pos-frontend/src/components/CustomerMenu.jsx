@@ -3,9 +3,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import io from 'socket.io-client';
 import { openRazorpayCheckout } from '../utils/razorpayHelper';
-
-const API_BASE = 'http://localhost:5000/api';
-const SOCKET_URL = 'http://localhost:5000';
+import { API_BASE_URL as API_BASE, SOCKET_URL } from '../api';
 
 const normalizeMenuItem = (item, index) => ({
   ...item,

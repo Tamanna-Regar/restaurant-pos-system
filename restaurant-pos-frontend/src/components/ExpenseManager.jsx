@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import io from 'socket.io-client';
 import toast from 'react-hot-toast';
-import { api } from '../api';
+import { api, SOCKET_URL } from '../api';
 import { playTone, announceAuditEvent } from '../utils/audioAlert';
 
-const socket = io('http://localhost:5000');
+const socket = io(SOCKET_URL || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000'));
 
 // Comprehensive list of standard restaurant expense categories
 export const EXPENSE_CATEGORIES = [

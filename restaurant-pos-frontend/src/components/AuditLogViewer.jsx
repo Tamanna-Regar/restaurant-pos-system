@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import io from 'socket.io-client';
-import { api } from '../api';
+import { api, SOCKET_URL } from '../api';
 import {
   playTone,
   speakText,
@@ -123,7 +123,7 @@ export default function AuditLogViewer() {
 
   // Real-time socket sync
   useEffect(() => {
-    const socketUrl = process.env.REACT_APP_SOCKET_URL || 'http://localhost:5000';
+    const socketUrl = SOCKET_URL || window.location.origin;
     const socket = io(socketUrl);
 
     socket.on('audit-logged', (payload) => {

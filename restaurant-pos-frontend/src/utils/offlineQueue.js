@@ -1,3 +1,5 @@
+import { API_BASE_URL } from '../api';
+
 /**
  * Tamanna Restaurant POS - Offline Mode & IndexedDB Sync Queue
  * Provides local caching of menu/tables and queues orders during WiFi/network outages.
@@ -159,7 +161,7 @@ export async function syncOfflineOrders(apiBaseUrl, token) {
 
   let synced = 0;
   let failed = 0;
-  const baseUrl = apiBaseUrl || (process.env.REACT_APP_API_URL || 'http://localhost:5000/api');
+  const baseUrl = (apiBaseUrl || API_BASE_URL).replace(/\/+$/, '');
 
   for (const item of pending) {
     try {

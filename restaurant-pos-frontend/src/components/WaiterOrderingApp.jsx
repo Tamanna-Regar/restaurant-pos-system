@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import io from 'socket.io-client';
 import toast, { Toaster } from 'react-hot-toast';
-import { api } from '../api';
+import { api, SOCKET_URL } from '../api';
 import { playTone, announceAuditEvent } from '../utils/audioAlert';
 import { openRazorpayCheckout } from '../utils/razorpayHelper';
 
@@ -84,7 +84,7 @@ export default function WaiterOrderingApp() {
 
   // Socket Connection for live table, KOT & Kitchen alerts
   useEffect(() => {
-    const socket = io('http://localhost:5000');
+    const socket = io(SOCKET_URL || window.location.origin);
 
     socket.on('table-updated', () => loadData(false));
     socket.on('new-kot', () => loadData(false));

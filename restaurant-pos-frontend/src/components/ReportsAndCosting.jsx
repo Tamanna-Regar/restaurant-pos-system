@@ -92,10 +92,23 @@ export default function ReportsAndCosting() {
     downloadCsv(rows, `owner-profit-${from}-to-${to}.csv`);
   };
 
-  const exportTallyXml = () => {
-    const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
-    const url = `${apiUrl}/reports/export/tally-xml?from=${from}&to=${to}`;
-    window.open(url, '_blank');
+  const exportTallyXml = async () => {
+    try {
+      const response = await api.get('/reports/export/tally-xml', {
+        params: { from, to },
+        responseType: 'blob'
+      });
+      const url = URL.createObjectURL(new Blob([response.data], { type: 'application/xml;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Tally_Sales_${from}_to_${to}.xml`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to export Tally XML.');
+    }
   };
 
   const printReport = () => {

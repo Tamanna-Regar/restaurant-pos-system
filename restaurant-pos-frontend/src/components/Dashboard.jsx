@@ -31,7 +31,7 @@ import {
   KeyboardShortcutsBanner
 } from './PosComponents';
 
-import { api } from '../api';
+import { api, SOCKET_URL } from '../api';
 import ReceiptPrintArea from './Receiptprintarea';
 import { ui } from '../styles/uiStyles';
 import { sendWhatsAppBill } from '../utils/whatsappHelper';
@@ -219,7 +219,7 @@ function Dashboard({ handleLogout }) {
 
   useEffect(() => {
     requestNotificationPermission().catch(() => {});
-    const socket = io('http://localhost:5000');
+    const socket = io(SOCKET_URL || window.location.origin);
 
     const addNotification = (title, message) => {
       playNotificationSound();
@@ -1080,6 +1080,7 @@ const [kdsStatusFilter, setKdsStatusFilter] = useState('all');
       return alert(`State Code GSTIN se match nahi kar raha. Is GSTIN ke liye ${getGstinStateCode(customerGstin)} enter karein.`);
     }
 
+    let orderPayload = null;
     try {
       const targetOrder = getActiveOrderForTable(selectedTable?._id) || getRelatedOrdersForTable(selectedTable?._id)[0];
 
@@ -1111,7 +1112,7 @@ const [kdsStatusFilter, setKdsStatusFilter] = useState('all');
 
       const { subTotal, tax, grandTotal } = getBillTotals();
       const isFloor2Table = selectedTable?.floor === 'Birthday Party Zone';
-      const orderPayload = {
+      orderPayload = {
         tableId: orderType === 'Dine-In' ? selectedTable?._id : null,
         orderType,
         deliveryAddress: orderType === 'Delivery' ? deliveryAddress : '',
@@ -1165,7 +1166,7 @@ const [kdsStatusFilter, setKdsStatusFilter] = useState('all');
       setCart([]);
       loadInitialData();
     } catch (err) {
-      if (!navigator.onLine || !err.response) {
+      if (orderPayload && (!navigator.onLine || !err.response)) {
         const offRes = await queueOfflineOrder(orderPayload);
         if (offRes && offRes.success) {
           alert(`📡 [Offline Mode] Network unavailable! KOT & Order queued locally.\nClient ID: ${offRes.clientOrderId}\nWill automatically sync with server when network reconnects.`);
@@ -1192,9 +1193,10 @@ const [kdsStatusFilter, setKdsStatusFilter] = useState('all');
       return alert(`State Code GSTIN se match nahi kar raha. Is GSTIN ke liye ${getGstinStateCode(customerGstin)} enter karein.`);
     }
 
+    let orderPayload = null;
     try {
       const { subTotal, tax, grandTotal } = getBillTotals();
-      const orderPayload = {
+      orderPayload = {
         tableId: null,
         orderType,
         deliveryAddress: orderType === 'Delivery' ? deliveryAddress : '',
@@ -1242,7 +1244,7 @@ const [kdsStatusFilter, setKdsStatusFilter] = useState('all');
         alert('📋');
       }
     } catch (err) {
-      if (!navigator.onLine || !err.response) {
+      if (orderPayload && (!navigator.onLine || !err.response)) {
         const offRes = await queueOfflineOrder(orderPayload);
         if (offRes && offRes.success) {
           alert(`📡 [Offline Mode] Network unavailable! Order queued locally.\nClient ID: ${offRes.clientOrderId}\nWill automatically sync with server when network reconnects.`);
@@ -2481,7 +2483,7 @@ const topSellingItem = Object.entries(itemSalesSummary).sort((a, b) => b[1] - a[
               }}
             >
               <QRCodeCanvas
-                value={`http://localhost:3000/menu/${qrModalTable._id}`}
+                value={`${window.location.origin}/menu/${qrModalTable._id}`}
                 size={180}
                 level="H"
                 includeMargin={true}
@@ -2496,7 +2498,7 @@ const topSellingItem = Object.entries(itemSalesSummary).sort((a, b) => b[1] - a[
                 wordBreak: 'break-all'
               }}
             >
-              http://localhost:3000/menu/{qrModalTable._id}
+              {window.location.origin}/menu/{qrModalTable._id}
             </p>
 
             <div

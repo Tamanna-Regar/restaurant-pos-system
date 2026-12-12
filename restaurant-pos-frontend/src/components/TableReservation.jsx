@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import io from 'socket.io-client';
-import { api } from '../api';
+import { api, SOCKET_URL } from '../api';
 import { playTone, speakText } from '../utils/audioAlert';
 import { sendWhatsAppReservation } from '../utils/whatsappHelper';
 
-const socket = io('http://localhost:5000');
+const socket = io(SOCKET_URL || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000'));
 
 // Helper to normalize table identifiers for robust matching
 const normalizeTable = (tbl) => {

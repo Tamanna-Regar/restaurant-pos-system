@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import io from 'socket.io-client';
 import toast, { Toaster } from 'react-hot-toast';
-import { api } from '../api';
+import { api, SOCKET_URL as BASE_SOCKET_URL } from '../api';
 
-const SOCKET_URL = 'http://localhost:5000';
+const SOCKET_URL = BASE_SOCKET_URL || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000');
 
 function formatElapsed(date) {
   if (!date) return 'Just now';

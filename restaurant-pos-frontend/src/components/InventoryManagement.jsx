@@ -391,7 +391,7 @@ const InventoryManagement = () => {
   const handleAutoGeneratePOs = async () => {
     if (!window.confirm('Are you sure you want to auto-generate purchase orders for low stock items?')) return;
     try {
-      const res = await api.post('/purchases/auto-generate');
+      const res = await api.post('/purchase-orders/auto-generate');
       if (res.data.success) {
         toast.success(res.data.message);
         fetchInventory();
@@ -410,14 +410,14 @@ const InventoryManagement = () => {
     setSubmitting(true);
     try {
       // 1. Update PO Status and Stock
-      const statusRes = await api.patch(`/purchases/${receivePOForm.orderId}/status`, {
+      const statusRes = await api.patch(`/purchase-orders/${receivePOForm.orderId}/status`, {
         status: 'Partially Received', // will be auto upgraded if full
         receivedQuantity: receivePOForm.quantityReceived
       });
       
       // 2. Upload Bill if present
       if (statusRes.data.success && receivePOForm.billFileBase64) {
-        await api.post(`/purchases/${receivePOForm.orderId}/upload-bill`, {
+        await api.post(`/purchase-orders/${receivePOForm.orderId}/upload-bill`, {
           base64Data: receivePOForm.billFileBase64,
           filename: 'bill_upload.jpg'
         });

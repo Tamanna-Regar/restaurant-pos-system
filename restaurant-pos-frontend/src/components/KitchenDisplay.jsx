@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import io from 'socket.io-client';
-import { api } from '../api';
+import { api, SOCKET_URL } from '../api';
 import { playTone } from '../utils/audioAlert';
 
 const STATIONS = [
@@ -49,7 +49,7 @@ export default function KitchenDisplay({ onBackToPos }) {
     fetchKitchenOrders();
     let socket = null;
     try {
-      socket = typeof io === 'function' ? io('http://localhost:5000') : null;
+      socket = typeof io === 'function' ? io(SOCKET_URL || window.location.origin) : null;
     } catch (e) {}
 
     if (socket && typeof socket.on === 'function') {

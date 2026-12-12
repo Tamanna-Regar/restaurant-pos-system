@@ -36,7 +36,7 @@ jobs:
         working-directory: ./restaurant-pos-backend
         env:
           MONGO_URI: mongodb://localhost:27017/restaurant_pos_test
-          JWT_SECRET: test_ci_jwt_secret
+          JWT_SECRET_KEY: test_ci_jwt_secret
           PORT: 5001
         run: npm test
 
